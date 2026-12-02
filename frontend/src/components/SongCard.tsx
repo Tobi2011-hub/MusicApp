@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext"; // who is logged in
 import { usePlayer } from "../PlayerContext"; // audio controls
 import type { Playlist, Song } from "../types"; // data shapes
@@ -15,6 +16,8 @@ interface Props { // what the parent gives this card
 }
 
 export default function SongCard({ song, list, playlists, onAdd, onDelete, onUpdateCover }: Props) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth(); // login state
   const { current, playing, playSong } = usePlayer(); // player state
   const [editingCover, setEditingCover] = useState(false);
@@ -37,6 +40,9 @@ export default function SongCard({ song, list, playlists, onAdd, onDelete, onUpd
       <h3>{song.title}</h3>
       {/* artist and uploader */}
       <p className="muted">{song.artist}{song.uploadedBy ? ` · by ${song.uploadedBy.username}` : ""}</p>
+      <button className="btn ghost" onClick={() => navigate(`/lyrics/${song._id}`, { state: { returnTo: `${location.pathname}${location.search}` } })}>
+        Lyrics
+      </button>
       {/* genre pill and length */}
       <div className="meta">
         {/* only show the genre if there is one */}

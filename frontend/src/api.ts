@@ -1,4 +1,4 @@
-import type { Playlist, PlaylistDetail, Role, Song, SongPage, User } from "./types"; // data shapes
+import type { Playlist, PlaylistDetail, Role, Song, SongLyrics, SongPage, User } from "./types"; // data shapes
 
 const BASE: string = import.meta.env.VITE_API_URL ?? "http://localhost:8081"; // backend address
 
@@ -54,6 +54,8 @@ export const api = {
     Object.entries(params).forEach(([k, v]) => { if (v !== "") q.set(k, String(v)); }); // skip empty filters
     return request<SongPage>(`/api/songs?${q.toString()}`); // call the API
   },
+  getSong: (id: string) => request<Song>(`/api/songs/${id}`), // one song
+  getSongLyrics: (id: string) => request<SongLyrics>(`/api/songs/${id}/lyrics`), // licensed lyrics for one song
   createSong: (b: NewSong) => request<Song>("/api/songs", "POST", b), // add a song
   updateSong: (id: string, b: { coverImage?: string }) => request<Song>(`/api/songs/${id}`, "PUT", b), // edit song artwork
   fetchMissingArtwork: () => request<{ checked: number; matched: number; missing: number; failed: number }>("/api/songs/artwork/backfill", "POST"), // admin: look up existing songs

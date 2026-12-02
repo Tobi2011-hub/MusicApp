@@ -1,8 +1,11 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { usePlayer } from "../PlayerContext"; // audio controls
 import { coverStyle, formatTime } from "../utils"; // helpers
 import ArtworkImage from "./ArtworkImage";
 
 export default function Player() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const { current, playing, time, length, toggle, next, prev, seek } = usePlayer(); // player state
   if (!current) return null; // nothing playing: show no player
 
@@ -28,6 +31,13 @@ export default function Player() {
         {/* next song */}
         <button className="icon-btn" onClick={next} aria-label="Next">⏭</button>
       </div>
+      <button
+        className="btn ghost lyrics-player-button"
+        onClick={() => navigate(`/lyrics/${current._id}`, { state: { returnTo: `${location.pathname}${location.search}`, followPlayback: true } })}
+        aria-label={`Lyrics for ${current.title}`}
+      >
+        Lyrics
+      </button>
       {/* draggable progress bar */}
       <input className="range" type="range" min={0} max={length || 1} step={0.1} value={time} onChange={(e) => seek(Number(e.target.value))} aria-label="Seek" />
       {/* 1:12 / 3:35 */}

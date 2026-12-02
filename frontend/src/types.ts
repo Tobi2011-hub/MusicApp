@@ -31,6 +31,14 @@ export interface Song {
   uploadedBy: Uploader | null; // who uploaded it
 }
 
+export interface SongLyrics {
+  available: boolean;
+  synced: boolean;
+  lyrics: string | null;
+  copyright: string | null;
+  pixelTrackingUrl: string | null;
+}
+
 // One page of song results
 export interface SongPage {
   total: number; // how many songs match

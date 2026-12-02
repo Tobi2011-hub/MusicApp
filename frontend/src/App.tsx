@@ -8,6 +8,7 @@ import Upload from "./pages/Upload"; // add a song
 import Playlists from "./pages/Playlists"; // my playlists
 import Account from "./pages/Account"; // edit/delete my account
 import Admin from "./pages/Admin"; // manage users
+import LyricsPage from "./pages/LyricsPage";
 
 export default function App() {
   return ( // the layout of every page
@@ -20,6 +21,7 @@ export default function App() {
         <Routes>
           {/* home: anyone */}
           <Route path="/" element={<Home />} />
+          <Route path="/lyrics/:songId" element={<LyricsPage />} />
           {/* log in: anyone */}
           <Route path="/login" element={<AuthPage mode="login" />} />
           {/* sign up: anyone */}
