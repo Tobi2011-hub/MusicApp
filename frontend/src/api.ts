@@ -1,7 +1,5 @@
 import type { Playlist, PlaylistDetail, Role, Song, SongLyrics, SongPage, User } from "./types"; // data shapes
 
-const BASE: string = import.meta.env.VITE_API_URL ?? "http://localhost:8081"; // backend address
-
 export const getToken = (): string | null => localStorage.getItem("token"); // read the saved login token
 
 export function setToken(token: string | null): void { // save or clear the login token
@@ -27,7 +25,7 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
   const token = getToken(); // current token (if logged in)
   if (token) headers.Authorization = `Bearer ${token}`; // prove who we are
   if (body !== undefined) headers["Content-Type"] = "application/json"; // we send JSON
-  const res = await fetch(`${BASE}${path}`, { // send the request
+  const res = await fetch(path, { // send the request
     method, // GET, POST, PUT or DELETE
     headers, // the headers built above
     body: body !== undefined ? JSON.stringify(body) : undefined, // data as JSON text

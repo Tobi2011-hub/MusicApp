@@ -1,10 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"; // React tools
 import type { Song } from "./types"; // song shape
 
-const BASE: string = import.meta.env.VITE_API_URL ?? "http://localhost:8081"; // CHANGED: backend address
-
-const resolveUrl = (url: string): string => (url.startsWith("http") ? url : `${BASE}${url}`); // CHANGED: "/uploads/x.mp3" becomes a full backend link
-
 interface PlayerValue { // everything the player shares with the app
   current: Song | null; // song currently loaded
   playing: boolean; // true while audio is playing
@@ -32,7 +28,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { // runs whenever the song's audio link changes
     if (!url) return; // nothing to play
-    audio.src = resolveUrl(url); // CHANGED: always use a full link
+    audio.src = url; // supports absolute media URLs and same-origin relative URLs
     audio.play().catch((err: DOMException) => { // CHANGED: start it and handle failures
       if (err.name === "AbortError") return; // CHANGED: ignore "interrupted by another song"
       console.error("Could not play:", audio.src, err); // CHANGED: show the real reason in the console
