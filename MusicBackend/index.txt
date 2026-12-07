@@ -1,0 +1,16 @@
+{
+    "_id": "6b0d4a3065b41b9e14132176",
+    "username": "Spookey",
+    "email": "spookey@gmail.com",
+    "role": "user",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMGQ0YTMwNjViNDFiOWUxNDEzMjE3NiIsImlhdCI6MTc5NjAzMzA3MywiZXhwIjoxNzk2NjM3ODczfQ.0A3SzuCeGhA5EYlEBuYpqc6-Avd0Va5kRNk2A5HA3GI"
+}
+
+
+{
+    "_id": "6b0d4a6d65b41b9e14132177",
+    "username": "Emman",
+    "email": "eman@gmail.com",
+    "role": "musician",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMGQ0YTZkNjViNDFiOWUxNDEzMjE3NyIsImlhdCI6MTc5NjAzMzEzMywiZXhwIjoxNzk2NjM3OTMzfQ.eN33Xl1EHC0hm0acILEF9gmh6Laq6tSGYxzCvYbTFuo"
+}
